@@ -48,79 +48,96 @@
 <section id="more" class="section section-tight">
   <div class="wrap cite-page">
     <style>
-      .cite-page { display: grid; gap: 20px; }
-      .cite-page .cite-card { border: 1px solid rgba(120,140,140,.3); border-radius: 12px; background: #fff; padding: 20px 22px; min-width: 0; }
-      .cite-page .cite-card.is-main { border-left: 4px solid #0f6b64; padding: 24px 26px; }
-      .cite-page .cite-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
-      .cite-page .cite-head h2 { margin: 0; font-size: 1.15rem; }
-      .cite-page .cite-card.is-main h2 { font-size: 1.35rem; }
-      .cite-page .cite-sub { margin: 0 0 12px; opacity: .75; font-size: .95rem; }
-      .cite-page .cite-copy { flex: none; font: inherit; font-size: .85rem; font-weight: 600; padding: 6px 14px; border: 1px solid #0f6b64; border-radius: 999px; background: #fff; color: #0f6b64; cursor: pointer; }
+      .cite-page .cite-copy { flex: none; font: inherit; font-size: .8rem; font-weight: 600; letter-spacing: .01em; padding: 5px 13px; border: 1px solid rgba(15,107,100,.45); border-radius: 999px; background: transparent; color: #0f6b64; cursor: pointer; transition: background .15s, color .15s; }
       .cite-page .cite-copy:hover { background: #0f6b64; color: #fff; }
-      .cite-page .cite-text { margin: 0; padding: 14px 16px; border-radius: 8px; background: rgba(15,107,100,.07); font-size: 1.02rem; line-height: 1.6; overflow-wrap: anywhere; }
-      .cite-page .cite-card.is-main .cite-text { font-size: 1.1rem; }
-      .cite-page pre.cite-code { margin: 0; padding: 14px 16px; border-radius: 8px; background: rgba(120,140,140,.1); font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-      .cite-page .cite-two { align-items: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-      .cite-page .cite-note { margin: 0; padding: 16px 20px; border-radius: 12px; background: rgba(15,107,100,.07); }
-      .cite-page .cite-note p { margin: 0 0 .4rem; }
-      .cite-page .cite-note p:last-child { margin: 0; }
-      @media (max-width: 760px) { .cite-page .cite-two { grid-template-columns: minmax(0, 1fr); } .cite-page .cite-card, .cite-page .cite-card.is-main { padding: 16px; } }
+      .cite-page .cite-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 6px 0 26px; border-bottom: 1px solid rgba(120,140,140,.25); }
+      .cite-page .cite-kicker { margin: 0 0 8px; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0f6b64; }
+      .cite-page .cite-ref { margin: 0; font-size: 1.2rem; line-height: 1.55; font-weight: 500; overflow-wrap: anywhere; }
+      .cite-page .cite-hint { margin: 8px 0 0; font-size: .9rem; opacity: .65; }
+      .cite-page .cite-row { display: grid; grid-template-columns: 230px minmax(0, 1fr) auto; gap: 8px 32px; align-items: start; padding: 24px 0; border-bottom: 1px solid rgba(120,140,140,.25); }
+      .cite-page .cite-row h2 { margin: 0 0 4px; font-size: 1.05rem; }
+      .cite-page .cite-row .cite-sub { margin: 0; font-size: .88rem; line-height: 1.5; opacity: .65; }
+      .cite-page .cite-row p.cite-text { margin: 0; line-height: 1.65; overflow-wrap: anywhere; }
+      .cite-page .cite-formats { margin-top: 30px; border-radius: 14px; background: #11262e; color: #dbe9e7; overflow: hidden; }
+      .cite-page .cite-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .cite-page .cite-tabs { display: flex; gap: 2px; }
+      .cite-page .cite-tab { font: inherit; font-size: .85rem; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 8px; background: transparent; color: rgba(219,233,231,.65); cursor: pointer; }
+      .cite-page .cite-tab[aria-selected="true"] { background: rgba(255,255,255,.09); color: #fff; }
+      .cite-page .cite-formats .cite-copy { border-color: rgba(255,255,255,.35); color: #dbe9e7; }
+      .cite-page .cite-formats .cite-copy:hover { background: #fff; color: #11262e; }
+      .cite-page .cite-formats pre { margin: 0; padding: 18px 22px 22px; font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: inherit; background: transparent; }
+      .cite-page .cite-formats pre[hidden] { display: none; }
+      .cite-page .cite-note { margin: 26px 0 0; font-size: .92rem; line-height: 1.6; opacity: .75; }
+      .cite-page .cite-note p { margin: 0 0 .35rem; }
+      @media (max-width: 760px) {
+        .cite-page .cite-hero { flex-direction: column; }
+        .cite-page .cite-row { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+        .cite-page .cite-row .cite-copy { justify-self: start; }
+      }
     </style>
-    <div class="cite-card is-main">
-      <div class="cite-head"><h2>Reference</h2><button type="button" class="cite-copy" data-copy="cite-ref">Copy</button></div>
-      <p class="cite-sub">Version 1.0.47. The year is the year of the version you used.</p>
-      <p class="cite-text" id="cite-ref">CodeSculpt (2026). Inqerio: A Workspace for Research Writing, Evidence Synthesis and Analysis. CodeSculpt, Ottawa, Canada. https://doi.org/10.5281/zenodo.25312634</p>
+    <div class="cite-hero">
+      <div>
+        <p class="cite-kicker">Reference, version 1.0.48</p>
+        <p class="cite-ref" id="cite-ref">CodeSculpt (2026). Inqerio: A Workspace for Research Writing, Evidence Synthesis and Analysis. CodeSculpt, Ottawa, Canada. https://doi.org/10.5281/zenodo.25312634</p>
+        <p class="cite-hint">The year is the year of the version you used.</p>
+      </div>
+      <button type="button" class="cite-copy" data-copy="cite-ref">Copy</button>
     </div>
 
-    <div class="cite-two">
-      <div class="cite-card">
-        <div class="cite-head"><h2>In your methods</h2><button type="button" class="cite-copy" data-copy="cite-methods">Copy</button></div>
-        <p class="cite-sub">One sentence to place in your methods section.</p>
-        <p class="cite-text" id="cite-methods">Documents, references and analyses were managed in Inqerio, version 1.0.47 (CodeSculpt, 2026).</p>
-      </div>
-      <div class="cite-card">
-        <div class="cite-head"><h2>If you used the AI features</h2><button type="button" class="cite-copy" data-copy="cite-ai">Copy</button></div>
-        <p class="cite-sub">Many journals ask how AI was used. In the app, Reproducibility report in the title bar menu writes this from what your project recorded, and Cite Inqerio writes it for the model you have set. A template:</p>
-        <p class="cite-text" id="cite-ai">AI assistance was provided by a language model (the model you used) running on the researcher's own computer, so no text left the computer, used through Inqerio version 1.0.47 (CodeSculpt, 2026). [Say what it was used for, for example suggesting search terms or drafting first-pass codes.] The researchers reviewed all AI output and take responsibility for the content.</p>
-      </div>
+    <div class="cite-row">
+      <div><h2>In your methods</h2><p class="cite-sub">One sentence for your methods section.</p></div>
+      <p class="cite-text" id="cite-methods">Documents, references and analyses were managed in Inqerio, version 1.0.48 (CodeSculpt, 2026).</p>
+      <button type="button" class="cite-copy" data-copy="cite-methods">Copy</button>
     </div>
 
-    <div class="cite-two">
-      <div class="cite-card">
-        <div class="cite-head"><h2>BibTeX</h2><button type="button" class="cite-copy" data-copy="cite-bib">Copy</button></div>
-        <p class="cite-sub">For LaTeX and most reference managers.</p>
-        <pre class="cite-code" id="cite-bib">@Manual{inqerio,
+    <div class="cite-row">
+      <div><h2>If you used the AI features</h2><p class="cite-sub">Many journals ask how AI was used. In the app, Reproducibility report on the Versions page writes this from what your project recorded, and Cite Inqerio (title bar menu) writes it for the model you have set. A template:</p></div>
+      <p class="cite-text" id="cite-ai">AI assistance was provided by a language model (the model you used) running on the researcher's own computer, so no text left the computer, used through Inqerio version 1.0.48 (CodeSculpt, 2026). [Say what it was used for, for example suggesting search terms or drafting first-pass codes.] The researchers reviewed all AI output and take responsibility for the content.</p>
+      <button type="button" class="cite-copy" data-copy="cite-ai">Copy</button>
+    </div>
+
+    <div class="cite-formats">
+      <div class="cite-bar">
+        <div class="cite-tabs" role="tablist" aria-label="Reference manager formats">
+          <button type="button" class="cite-tab" role="tab" aria-selected="true" data-tab="cite-bib">BibTeX</button>
+          <button type="button" class="cite-tab" role="tab" aria-selected="false" data-tab="cite-ris">RIS</button>
+        </div>
+        <button type="button" class="cite-copy" id="cite-formats-copy" data-copy="cite-bib">Copy</button>
+      </div>
+      <pre id="cite-bib">@Manual{inqerio,
   title = {Inqerio: A Workspace for Research Writing, Evidence Synthesis and Analysis},
   author = {{CodeSculpt}},
   organization = {CodeSculpt},
   address = {Ottawa, Canada},
   year = {2026},
-  note = {Version 1.0.47},
+  note = {Version 1.0.48},
   doi = {10.5281/zenodo.25312634},
   url = {https://doi.org/10.5281/zenodo.25312634},
 }</pre>
-      </div>
-      <div class="cite-card">
-        <div class="cite-head"><h2>RIS</h2><button type="button" class="cite-copy" data-copy="cite-ris">Copy</button></div>
-        <p class="cite-sub">For Zotero, Mendeley, EndNote and most other reference managers.</p>
-        <pre class="cite-code" id="cite-ris">TY  - COMP
+      <pre id="cite-ris" hidden>TY  - COMP
 TI  - Inqerio: A Workspace for Research Writing, Evidence Synthesis and Analysis
 AU  - CodeSculpt
 PB  - CodeSculpt
 CY  - Ottawa, Canada
 PY  - 2026
-ET  - 1.0.47
+ET  - 1.0.48
 DO  - 10.5281/zenodo.25312634
 UR  - https://doi.org/10.5281/zenodo.25312634
 ER  - </pre>
-      </div>
     </div>
 
     <div class="cite-note">
-      <p><strong>Citing a version.</strong> Results can depend on the version, so say which one you used. It is shown under <strong>About Inqerio</strong> in the app, and every version is listed on the <a href="../versions/">versions page</a>.</p>
-      <p>Questions about citing, or a style we should add? <a href="../contact/">Contact us</a>.</p>
+      <p>BibTeX suits LaTeX. RIS opens in Zotero, Mendeley, EndNote and most other reference managers.</p>
+      <p>Results can depend on the version, so say which one you used. It is shown under <strong>About Inqerio</strong> in the app, and every version is listed on the <a href="../versions/">versions page</a>. Questions about citing, or a style we should add? <a href="../contact/">Contact us</a>.</p>
     </div>
     <script>
+      document.querySelectorAll('.cite-tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          document.querySelectorAll('.cite-tab').forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); });
+          ['cite-bib', 'cite-ris'].forEach(function (id) { document.getElementById(id).hidden = id !== t.getAttribute('data-tab'); });
+          document.getElementById('cite-formats-copy').setAttribute('data-copy', t.getAttribute('data-tab'));
+        });
+      });
       document.querySelectorAll('.cite-copy').forEach(function (b) {
         b.addEventListener('click', function () {
           var el = document.getElementById(b.getAttribute('data-copy'));
