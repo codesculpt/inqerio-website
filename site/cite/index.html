@@ -131,6 +131,22 @@ ER  - </pre>
       <p>Results can depend on the version, so say which one you used. It is shown under <strong>About Inqerio</strong> in the app, and every version is listed on the <a href="../versions/">versions page</a>. Questions about citing, or a style we should add? <a href="../contact/">Contact us</a>.</p>
     </div>
     <script>
+      // The page is built when the site is published. If a newer version has been released since, the version in the
+      // reference, the sentences and the BibTeX and RIS entries is brought up to date here, so it is never behind.
+      (function () {
+        var built = "1.0.62";
+        var newer = function (a, b) { var x = a.split('.').map(Number), y = b.split('.').map(Number); for (var i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
+        fetch('https://api.github.com/repos/codesculpt/inqerio-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            var tag = j && typeof j.tag_name === 'string' ? j.tag_name.replace(/^v/, '') : '';
+            if (tag.split('.').length !== 3 || tag.split('.').some(isNaN) || !newer(tag, built)) return;
+            var walk = document.createTreeWalker(document.querySelector('.cite-page'), NodeFilter.SHOW_TEXT);
+            var node;
+            while ((node = walk.nextNode())) if (node.nodeValue.indexOf(built) !== -1) node.nodeValue = node.nodeValue.split(built).join(tag);
+          })
+          .catch(function () {});
+      })();
       document.querySelectorAll('.cite-tab').forEach(function (t) {
         t.addEventListener('click', function () {
           document.querySelectorAll('.cite-tab').forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); });
