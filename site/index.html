@@ -58,7 +58,54 @@
           <li><b>17</b><span>citation styles, switched in one step</span></li>
           <li><b>5</b><span>statistical programs supported, including R and Python</span></li>
           <li><b>0</b><span>analytics or tracking components in the app</span></li>
+          <li><b data-dl-total>38</b><span>downloads of the app since 22 December 2026</span></li>
         </ul>
+        <style>.proof li[hidden] { display: none !important; }</style>
+        
+    <script>
+      // The counts on the page were read when it was built. This asks GitHub for today's and replaces them.
+      (function () {
+        var label = function (n) { return n.toLocaleString('en-CA') + (n === 1 ? ' download' : ' downloads'); };
+        var show = function (sum) {
+          document.querySelectorAll('[data-dl-os]').forEach(function (el) {
+            var n = sum[el.getAttribute('data-dl-os')];
+            if (typeof n !== 'number') return;
+            el.textContent = label(n);
+            el.hidden = false;
+          });
+          document.querySelectorAll('[data-dl-total]').forEach(function (el) {
+            el.textContent = (sum.windows + sum.mac + sum.linux).toLocaleString('en-CA');
+            if (el.parentElement) el.parentElement.hidden = false;
+          });
+        };
+        var key = 'inqerio-download-counts';
+        try {
+          var saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+          if (saved && Date.now() - saved.at < 3600000) return show(saved.sum);
+        } catch (e) {}
+        fetch('https://api.github.com/repos/codesculpt/inqerio-releases/releases?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (list) {
+            if (!list) return;
+            var min = '1.0.85'.split('.').map(Number);
+            var atLeast = function (tag) { var a = String(tag || '').replace(/^v/, '').split('.').map(Number); for (var i = 0; i < 3; i++) { if ((a[i] || 0) !== (min[i] || 0)) return (a[i] || 0) > (min[i] || 0); } return true; };
+            var sum = { windows: 0, mac: 0, linux: 0 };
+            list.forEach(function (rel) {
+              if (!atLeast(rel.tag_name) || rel.prerelease || rel.draft || /-beta\./i.test(rel.tag_name || '')) return;
+              (rel.assets || []).forEach(function (a) {
+                var n = Number(a.download_count) || 0;
+                if (/\.exe$/i.test(a.name)) sum.windows += n;
+                else if (/\.dmg$/i.test(a.name)) sum.mac += n;
+                else if (/\.(deb|AppImage)$/i.test(a.name)) sum.linux += n;
+              });
+            });
+            show(sum);
+            try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), sum: sum })); } catch (e) {}
+          })
+          .catch(function () {});
+      })();
+    </script>
+
       </aside>
     </div>
     <figure class="shot">
