@@ -47,7 +47,7 @@
       <div class="hero-text">
         <div class="lockup"><img class="lockup-icon" src="./assets/brand/mark-colour.png" alt="" width="52" height="52"><div><span class="word">Inqerio</span><span class="tag">Your intelligent research workspace</span></div></div>
         <h1>Careful research, delivered when it is needed most.</h1>
-        <p class="lead">Inqerio is one desktop app for a whole research project. Search the databases and screen what you find, analyse your data, code your interviews and write the manuscript, without moving your work from one program to the next. Every result in your draft traces back to its source. Your files stay on your computer, and the built-in AI explains and flags while every decision stays with you.</p>
+        <p class="lead">Inqerio is one desktop app for a whole research project, from ethics approval to the finished manuscript. Your files stay on your computer, and the built-in AI explains and flags while every decision stays with you.</p>
         <p class="actions"><a class="btn btn-lg" href="./download/">Download for Windows, Mac or Linux</a><a class="btn btn-ghost btn-lg" href="./pricing/">See plans and prices</a></p>
         <p class="hero-note">Version 1.0.96, December 2026. Try Inqerio Pro free for 30 days. No credit card and no account required. Your files remain on your computer.</p>
       </div>
@@ -58,7 +58,7 @@
           <li><b>17</b><span>citation styles, switched in one step</span></li>
           <li><b>5</b><span>statistical programs supported, including R and Python</span></li>
           <li><b>0</b><span>analytics or tracking components in the app</span></li>
-          <li><b data-dl-total>374</b><span>downloads of the app</span></li>
+          <li hidden><b data-dl-total></b><span>downloads of the app</span></li>
         </ul>
         <style>.proof li[hidden] { display: none !important; }</style>
         
@@ -108,6 +108,25 @@
 
       </aside>
     </div>
+    <ol class="stages" aria-label="The stages of a research project in Inqerio">
+      <li><h2>Plan</h2><p>Check your protocol against your consent form, and record your analysis plan before you start.</p></li><li><h2>Review</h2><p>Search 12 databases at once, screen and extract, and draw the PRISMA diagram.</p></li><li><h2>Analyse</h2><p>Run R, Python, Stata, SAS or SPSS, and code your interviews.</p></li><li><h2>Write</h2><p>Draft with citations in 17 styles and results linked to their source.</p></li>
+    </ol>
+    <style>
+      .stages { list-style: none; margin: 1.9rem 0 0; padding: 1.15rem 0 0; border-top: 1px solid rgba(255, 255, 255, 0.22); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .stages li { padding: 0 clamp(0.9rem, 2vw, 1.6rem); border-left: 1px solid rgba(255, 255, 255, 0.22); }
+      .stages li:first-child { padding-left: 0; border-left: 0; }
+      .stages h2 { margin: 0 0 0.3rem; font: 700 1.05rem/1.3 var(--display); letter-spacing: 0; color: #fff; }
+      .stages p { margin: 0; font-size: 0.93rem; line-height: 1.5; color: var(--on-band); }
+      .stages + style + .shot { margin-top: 2rem; }
+      @media (max-width: 860px) {
+        .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.1rem; }
+        .stages li:nth-child(odd) { padding-left: 0; border-left: 0; }
+      }
+      @media (max-width: 520px) {
+        .stages { grid-template-columns: 1fr; }
+        .stages li { padding-left: 0; border-left: 0; }
+      }
+    </style>
     <figure class="shot">
       <picture>
         <source media="(max-width: 720px)" srcset="./assets/media/app-view-mobile.webp" width="900" height="781">
